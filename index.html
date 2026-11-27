@@ -27,8 +27,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .head{display:grid;gap:14px}
 .eyebrow{margin:0;font-size:13px;color:var(--mut)}
 h1{font:400 clamp(30px,4vw,42px)/1.08 Newsreader,Georgia,serif;margin:0 0 10px;text-wrap:balance;max-width:22ch}
-.bar{display:flex;height:44px;border-radius:5px;overflow:hidden;gap:2px}
-.bar div{display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar{display:flex;height:56px;border-radius:5px;overflow:hidden;gap:2px}
+.bar div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.bar b{font-weight:600}.bar span{font-size:12px;opacity:.75}
+@media(max-width:720px){.bar{height:44px}.bar b{display:none}.bar span{font-size:14px;font-weight:600;opacity:1}}
 .c1{background:var(--s1);color:var(--bg)}.c2{background:var(--s2);color:var(--bg)}.c3{background:var(--s3);color:var(--ink)}
 .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:6px}
 .g{display:grid;gap:4px}
@@ -111,7 +113,7 @@ const G=[
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//.test(String(u||''))?u:null;
 const nf=n=>n.toLocaleString('en-US');
-document.getElementById('bar').innerHTML=G.map(g=>`<div class="${g.c}" style="flex:${g.n}" title="${g.k}: ${nf(g.n)} posts">${Math.round(g.s)}%</div>`).join('');
+document.getElementById('bar').innerHTML=G.map(g=>`<div class="${g.c}" style="flex:${g.n}" title="${g.k}: ${nf(g.n)} posts"><b>${g.k}</b><span>${Math.round(g.s)}%</span></div>`).join('');
 document.getElementById('groups').innerHTML=G.map(g=>`<div class="g"><span class="k"><i class="${g.c}"></i>${g.k}</span><span class="n">${nf(g.n)}<small>${g.s.toFixed(1)}%</small></span><p>${g.d}</p></div>`).join('');
 const PAGE=20;let tab='Seller';const page={};
 const rowsOf=k=>DATA.filter(r=>r.category===k);
